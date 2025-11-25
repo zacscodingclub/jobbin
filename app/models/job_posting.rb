@@ -1,5 +1,6 @@
 class JobPosting < ApplicationRecord
   belongs_to :company
+  has_many :job_matches, dependent: :destroy
 
   validates :external_id, presence: true, uniqueness: { scope: :company_id }
   validates :title, presence: true

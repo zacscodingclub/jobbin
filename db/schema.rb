@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_25_054448) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_25_055052) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,6 +41,25 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_054448) do
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_job_criteria_on_active"
     t.index ["user_id"], name: "index_job_criteria_on_user_id"
+  end
+
+  create_table "job_matches", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "job_posting_id", null: false
+    t.bigint "job_criteria_id", null: false
+    t.datetime "matched_at", null: false
+    t.boolean "seen", default: false, null: false
+    t.boolean "hidden", default: false, null: false
+    t.datetime "notified_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["job_criteria_id"], name: "index_job_matches_on_job_criteria_id"
+    t.index ["job_posting_id"], name: "index_job_matches_on_job_posting_id"
+    t.index ["notified_at"], name: "index_job_matches_on_notified_at"
+    t.index ["user_id", "hidden"], name: "index_job_matches_on_user_id_and_hidden"
+    t.index ["user_id", "job_posting_id", "job_criteria_id"], name: "index_job_matches_on_user_posting_criteria", unique: true
+    t.index ["user_id", "seen"], name: "index_job_matches_on_user_id_and_seen"
+    t.index ["user_id"], name: "index_job_matches_on_user_id"
   end
 
   create_table "job_postings", force: :cascade do |t|
@@ -94,6 +113,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_054448) do
   end
 
   add_foreign_key "job_criteria", "users"
+  add_foreign_key "job_matches", "job_criteria", column: "job_criteria_id"
+  add_foreign_key "job_matches", "job_postings"
+  add_foreign_key "job_matches", "users"
   add_foreign_key "job_postings", "companies"
   add_foreign_key "sessions", "users"
   add_foreign_key "user_companies", "companies"

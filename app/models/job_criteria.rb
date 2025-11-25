@@ -1,5 +1,6 @@
 class JobCriteria < ApplicationRecord
   belongs_to :user
+  has_many :job_matches, dependent: :destroy
 
   validates :name, presence: true
 
