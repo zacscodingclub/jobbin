@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_25_054320) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_25_054448) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,6 +26,21 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_054320) do
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_companies_on_active"
     t.index ["name"], name: "index_companies_on_name"
+  end
+
+  create_table "job_criteria", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.text "title_keywords", default: [], array: true
+    t.text "locations", default: [], array: true
+    t.text "remote_types", default: [], array: true
+    t.text "seniority_levels", default: [], array: true
+    t.text "departments", default: [], array: true
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_job_criteria_on_active"
+    t.index ["user_id"], name: "index_job_criteria_on_user_id"
   end
 
   create_table "job_postings", force: :cascade do |t|
@@ -78,6 +93,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_054320) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "job_criteria", "users"
   add_foreign_key "job_postings", "companies"
   add_foreign_key "sessions", "users"
   add_foreign_key "user_companies", "companies"
