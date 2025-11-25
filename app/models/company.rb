@@ -1,4 +1,6 @@
 class Company < ApplicationRecord
+  has_many :job_postings, dependent: :destroy
+
   validates :name, presence: true
   validates :careers_url, presence: true
   validates :scraper_type, presence: true

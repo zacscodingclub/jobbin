@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_25_052611) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_25_054024) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,6 +26,29 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_052611) do
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_companies_on_active"
     t.index ["name"], name: "index_companies_on_name"
+  end
+
+  create_table "job_postings", force: :cascade do |t|
+    t.bigint "company_id", null: false
+    t.string "external_id", null: false
+    t.string "title", null: false
+    t.string "location"
+    t.string "remote_type", default: "unspecified"
+    t.string "seniority", default: "unspecified"
+    t.string "department"
+    t.string "url", null: false
+    t.text "description"
+    t.datetime "posted_at"
+    t.datetime "first_seen_at"
+    t.datetime "last_seen_at"
+    t.datetime "disappeared_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id", "external_id"], name: "index_job_postings_on_company_id_and_external_id", unique: true
+    t.index ["company_id"], name: "index_job_postings_on_company_id"
+    t.index ["first_seen_at"], name: "index_job_postings_on_first_seen_at"
+    t.index ["remote_type"], name: "index_job_postings_on_remote_type"
+    t.index ["seniority"], name: "index_job_postings_on_seniority"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -45,5 +68,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_052611) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "job_postings", "companies"
   add_foreign_key "sessions", "users"
 end
